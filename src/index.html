@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Práctica 4 - Perspectiva</title>
+    <style>
+      body {
+        margin: 0;
+        background-color: #000;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: "Courier New", Courier, monospace;
+        color: white;
+      }
+
+      #gameWrapper {
+        position: relative;
+        width: 1280px;
+        height: 760px;
+      }
+
+      canvas {
+        box-shadow: 0 0 30px rgba(0, 255, 0, 0.2);
+        background-color: #2b2b2b;
+        display: block;
+      }
+
+      .stats {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        text-align: right;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .health-bar-bg {
+        width: 200px;
+        height: 20px;
+        background: #333;
+        border: 2px solid #fff;
+        margin-bottom: 5px;
+      }
+      .health-bar-fill {
+        width: 100%;
+        height: 100%;
+        background: #ff3333;
+        transition: width 0.1s;
+      }
+
+      #totemCounter {
+        font-size: 18px;
+        font-weight: bold;
+        color: #ffd700;
+        text-shadow: 2px 2px 0 #000;
+        margin-bottom: 6px;
+      }
+
+      .crosshair {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 20px;
+        height: 20px;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 5;
+      }
+      .crosshair::before,
+      .crosshair::after {
+        content: "";
+        position: absolute;
+        background: rgba(255, 255, 255, 0.8);
+      }
+      .crosshair::before {
+        top: 9px;
+        left: 0;
+        width: 20px;
+        height: 2px;
+      }
+      .crosshair::after {
+        top: 0;
+        left: 9px;
+        width: 2px;
+        height: 20px;
+      }
+
+      #gameOver {
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(150, 0, 0, 0.8);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+      }
+
+      #victory {
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(20, 120, 40, 0.85);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+      }
+
+      #gameOver h1 {
+        font-size: 5rem;
+        margin: 0;
+        text-shadow: 4px 4px 0 #000;
+      }
+
+      #victory h1 {
+        font-size: 5rem;
+        margin: 0;
+        text-shadow: 4px 4px 0 #000;
+        color: #ffd700;
+      }
+
+      #controlsLegend {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        background: rgba(0, 0, 0, 0.6);
+        border: 1px solid #666;
+        border-radius: 6px;
+        padding: 10px 14px;
+        font-size: 13px;
+        line-height: 1.5;
+        pointer-events: none;
+        z-index: 5;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="gameWrapper">
+      <div class="stats">
+        <div id="totemCounter">TÓTEMS: 0/5</div>
+        <div class="health-bar-bg">
+          <div class="health-bar-fill" id="hpFill"></div>
+        </div>
+        <div
+          style="
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 2px 2px 0 #000;
+          "
+          id="scoreDisplay"
+        >
+          PUNTOS: 0
+        </div>
+      </div>
+
+      <div class="crosshair"></div>
+
+      <div id="gameOver">
+        <h1>ESTÁS MUERTO</h1>
+      </div>
+
+      <div id="victory">
+        <h1>NIVEL COMPLETADO</h1>
+      </div>
+
+      <div id="controlsLegend">
+        WASD / Flechas: moverse &nbsp;|&nbsp; Flechas izq/der: girar
+        &nbsp;|&nbsp; Click: disparar &nbsp;|&nbsp; Espacio: saltar
+        &nbsp;|&nbsp; Recoge los tótems dorados
+      </div>
+
+      <canvas id="myCanvas" width="1280" height="760"></canvas>
+    </div>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
