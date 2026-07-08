@@ -23,6 +23,15 @@ La práctica desarrolla los siguientes conceptos de la asignatura:
 | Click izquierdo | Disparar |
 | Espacio | Saltar |
 
+## Probar el juego online (CodeSandbox)
+
+No es necesario instalar nada en local para probar el proyecto. Está disponible en CodeSandbox:
+
+- **Ver y editar el código**: [CodeSandbox - Práctica 4 Perspectiva](https://codesandbox.io/p/devbox/webgl-prac4-inicial-forked-ytjvtk?workspaceId=ws_F62KGdD97NjxZnTR8JKqWG)
+- **Jugar directamente**: [https://ytjvtk.csb.app/](https://ytjvtk.csb.app/)
+
+El enlace de juego levanta la build en vivo del proyecto, así que basta con abrirlo en el navegador y usar los controles indicados en la sección anterior para empezar a jugar.
+
 ## Mecánicas implementadas
 
 - **Laberinto por matriz**: el nivel se genera a partir de una matriz 2D (`mapLevel`), donde cada celda indica si es pared o espacio libre, siguiendo la recomendación del guion de usar un mapa de casillas para las colisiones.
